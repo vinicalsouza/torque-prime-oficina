@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Torque Prime Oficina Mecânica — site de demonstração de oficina mecânica fictícia em São Roque-SP.">
+<title>Torque Prime Oficina Mecânica — São Roque-SP | Site de Demonstração</title>
+<style>
+:root{--bg:#f7f7f5;--surface:#ffffff;--surface2:#eceae6;--text:#22201d;--muted:#5c564e;--accent:#b34700;--accent2:#1f6b4a;--border:#ddd6cc;--header:#ffffff;--shadow:0 4px 18px rgba(0,0,0,.08);--radius:16px}
+@media (prefers-color-scheme: dark){:root{--bg:#171512;--surface:#211e1a;--surface2:#2c2823;--text:#f2ede6;--muted:#c4bbae;--accent:#ff9a4d;--accent2:#5fd3a5;--border:#453e35;--header:#1d1a17;--shadow:0 4px 18px rgba(0,0,0,.4)}}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+img{max-width:100%;display:block}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.container{width:min(1120px,92%);margin:0 auto}
+.demo-badge{position:fixed;bottom:14px;right:14px;z-index:60;background:var(--accent);color:#fff;font-weight:700;font-size:.82rem;padding:.55rem .9rem;border-radius:999px;box-shadow:var(--shadow)}
+.topbar{background:var(--accent2);color:#fff;text-align:center;font-size:.85rem;padding:.4rem 1rem}
+header.site-header{position:sticky;top:0;z-index:50;background:var(--header);border-bottom:1px solid var(--border);box-shadow:var(--shadow)}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.8rem 0}
+.logo{font-size:1.35rem;font-weight:800;color:var(--text)}
+.logo span{color:var(--accent)}
+nav.main-nav ul{display:flex;gap:1.2rem;list-style:none}
+nav.main-nav a{color:var(--text);font-weight:600}
+.menu-btn{display:none;background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:.5rem .8rem;font-size:1.1rem;cursor:pointer;color:var(--text)}
+.hero{padding:3rem 0 2rem}
+.hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:center}
+.hero h1{font-size:2.4rem;line-height:1.15;margin-bottom:1rem}
+.hero h1 em{color:var(--accent);font-style:normal}
+.hero p{color:var(--muted);margin-bottom:1.4rem}
+.btn{display:inline-block;background:var(--accent);color:#fff;padding:.8rem 1.4rem;border-radius:999px;font-weight:700;border:none;cursor:pointer;font-size:1rem}
+.btn:hover{text-decoration:none;opacity:.92}
+.btn.secondary{background:var(--accent2)}
+.hero img{border-radius:var(--radius);box-shadow:var(--shadow);aspect-ratio:4/3;object-fit:cover;width:100%}
+section{padding:2.8rem 0}
+section h2{font-size:1.9rem;margin-bottom:.5rem}
+.section-sub{color:var(--muted);margin-bottom:1.6rem}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.2rem}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+.card img{aspect-ratio:16/10;object-fit:cover;width:100%}
+.card-body{padding:1.1rem}
+.card-body h3{margin-bottom:.4rem}
+.card-body p{color:var(--muted);font-size:.95rem}
+.price{font-weight:800;color:var(--accent2);margin-top:.6rem}
+.filters{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:1rem}
+.filter-btn{background:var(--surface);color:var(--text);border:1px solid var(--border);padding:.5rem 1rem;border-radius:999px;cursor:pointer;font-weight:600}
+.filter-btn.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.search-row{margin-bottom:1.4rem}
+.search-row label{font-weight:700;display:block;margin-bottom:.3rem}
+.search-row input,form.sim-form input,form.sim-form select{width:100%;padding:.7rem .9rem;border:1px solid var(--border);border-radius:10px;background:var(--surface);color:var(--text);font-size:1rem}
+.sim-wrap{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;align-items:start}
+.sim-box{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.4rem;box-shadow:var(--shadow)}
+form.sim-form{display:grid;gap:1rem}
+form.sim-form label{font-weight:700;display:block;margin-bottom:.3rem}
+.result-box{background:var(--surface2);border:1px dashed var(--accent);border-radius:var(--radius);padding:1.4rem;min-height:180px}
+.result-box h3{margin-bottom:.6rem}
+.hidden{display:none}
+.testimonials{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.2rem}
+.testimonial{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.3rem;box-shadow:var(--shadow)}
+.stars{color:#b97a00;font-size:1.1rem;letter-spacing:.1rem;margin-bottom:.5rem}
+.testimonial p{color:var(--muted)}
+.testimonial footer{margin-top:.8rem;font-weight:700}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+.contact-box{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.4rem}
+.contact-box h3{margin-bottom:.8rem}
+.contact-box ul{list-style:none}
+.contact-box li{margin-bottom:.5rem;color:var(--muted)}
+footer.site-footer{background:var(--surface2);border-top:1px solid var(--border);padding:2rem 0;margin-top:1rem}
+footer.site-footer p{color:var(--muted);font-size:.92rem;margin-bottom:.5rem;text-align:center}
+@media (max-width:760px){.hero-grid,.sim-wrap,.contact-grid{grid-template-columns:1fr}.hero h1{font-size:1.9rem}.menu-btn{display:block}nav.main-nav{display:none;width:100%}nav.main-nav.open{display:block}nav.main-nav ul{flex-direction:column;padding:1rem 0}.header-inner{flex-wrap:wrap}}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+@media (prefers-color-scheme: dark){.btn,.btn.secondary,.demo-badge,.filter-btn.active,.topbar{color:#1a1208}}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:0.01ms !important;animation-iteration-count:1 !important;transition-duration:0.01ms !important}html{scroll-behavior:auto !important}}
+</style>
+</head>
+<body>
+<div class="topbar">Site de demonstração • Portfólio — negócio fictício, sem atendimento real</div>
+<div class="demo-badge">Site de demonstração • Portfólio</div>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="logo" href="#inicio">Torque<span>Prime</span> Oficina</a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mainNav">☰ Menu</button>
+    <nav class="main-nav" id="mainNav" aria-label="Navegação principal">
+      <ul>
+        <li><a href="#inicio">Início</a></li>
+        <li><a href="#servicos">Serviços</a></li>
+        <li><a href="#catalogo">Catálogo</a></li>
+        <li><a href="#simulador">Orçamento</a></li>
+        <li><a href="#depoimentos">Depoimentos</a></li>
+        <li><a href="#contato">Contato</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="inicio">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="container hero-grid">
+      <div>
+        <h1 id="hero-title">Seu carro em boas mãos em <em>São Roque</em></h1>
+        <p>Revisão completa, freios, suspensão, troca de óleo e diagnóstico eletrônico com orçamento transparente antes de qualquer serviço. A Torque Prime é uma oficina fictícia criada para demonstração de portfólio.</p>
+        <p><a class="btn" href="#simulador">Simular orçamento</a> <a class="btn secondary" href="#catalogo">Ver serviços</a></p>
+      </div>
+      <img src="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?w=1200&amp;q=80&amp;auto=format&amp;fit=crop" alt="Motor de carro aberto em oficina mecânica durante manutenção">
+    </div>
+  </section>
+  <section id="servicos" aria-labelledby="servicos-title">
+    <div class="container">
+      <h2 id="servicos-title">Serviços principais</h2>
+      <p class="section-sub">Serviços fictícios de demonstração, com preços de referência apenas ilustrativos.</p>
+      <div class="cards">
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1487754180451-c456f719a1fc?w=1200&amp;q=80&amp;auto=format&amp;fit=crop" alt="Mecânico trabalhando no motor de um veículo">
+          <div class="card-body"><h3>Revisão e motor</h3><p>Revisão preventiva, correias, velas, filtros e reparos de motor com garantia do serviço.</p><p class="price">Revisão a partir de R$ 299</p></div>
+        </article>
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1615906655593-ad0386982a0f?w=1200&amp;q=80&amp;auto=format&amp;fit=crop" alt="Roda e sistema de freios de um carro em manutenção">
+          <div class="card-body"><h3>Freios e suspensão</h3><p>Pastilhas, discos, amortecedores e alinhamento para rodar com segurança.</p><p class="price">Freios a partir de R$ 189</p></div>
+        </article>
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?w=1200&amp;q=80&amp;auto=format&amp;fit=crop" alt="Equipamento de diagnóstico eletrônico conectado a um veículo">
+          <div class="card-body"><h3>Diagnóstico eletrônico</h3><p>Scanner automotivo, injeção eletrônica e elétrica com relatório claro do problema.</p><p class="price">Diagnóstico a partir de R$ 99</p></div>
+        </article>
+      </div>
+    </div>
+  </section>
+  <section id="catalogo" aria-labelledby="catalogo-title">
+    <div class="container">
+      <h2 id="catalogo-title">Serviços por área</h2>
+      <p class="section-sub">Use os filtros por área ou busque pelo nome do serviço.</p>
+      <div class="search-row">
+        <label for="busca">Buscar serviço</label>
+        <input type="search" id="busca" placeholder="Ex.: óleo, freio, embreagem, scanner...">
+      </div>
+      <div class="filters" role="group" aria-label="Filtrar por área">
+        <button type="button" class="filter-btn active" data-filter="todos">Todos</button>
+        <button type="button" class="filter-btn" data-filter="motor">Motor e revisão</button>
+        <button type="button" class="filter-btn" data-filter="freios">Freios e suspensão</button>
+        <button type="button" class="filter-btn" data-filter="eletrica">Elétrica e diagnóstico</button>
+        <button type="button" class="filter-btn" data-filter="manutencao">Manutenção rápida</button>
+      </div>
+      <div class="cards" id="catalogoGrid">
+        <article class="card catalog-item" data-category="motor" data-name="revisao completa motor preventiva"><div class="card-body"><h3>Revisão completa</h3><p>Checklist de mais de 30 itens, troca de filtros e relatório do estado do veículo.</p><p class="price">A partir de R$ 299</p></div></article>
+        <article class="card catalog-item" data-category="motor" data-name="correia dentada motor troca"><div class="card-body"><h3>Troca de correia dentada</h3><p>Correia, tensionador e verificação da bomba d'água.</p><p class="price">A partir de R$ 449</p></div></article>
+        <article class="card catalog-item" data-category="freios" data-name="pastilha disco freio freios"><div class="card-body"><h3>Pastilhas e discos de freio</h3><p>Troca de pastilhas, retífica ou troca de discos e teste de frenagem.</p><p class="price">A partir de R$ 189</p></div></article>
+        <article class="card catalog-item" data-category="freios" data-name="amortecedor suspensao alinhamento balanceamento"><div class="card-body"><h3>Suspensão e alinhamento</h3><p>Amortecedores, bandejas, alinhamento 3D e balanceamento.</p><p class="price">A partir de R$ 249</p></div></article>
+        <article class="card catalog-item" data-category="eletrica" data-name="scanner diagnostico injecao eletronica eletrica"><div class="card-body"><h3>Scanner e injeção eletrônica</h3><p>Leitura de falhas, testes de sensores e atuadores e orçamento detalhado.</p><p class="price">A partir de R$ 99</p></div></article>
+        <article class="card catalog-item" data-category="eletrica" data-name="bateria alternador partida eletrica"><div class="card-body"><h3>Bateria e partida</h3><p>Teste e troca de bateria, alternador e motor de partida.</p><p class="price">A partir de R$ 149</p></div></article>
+        <article class="card catalog-item" data-category="manutencao" data-name="oleo filtro troca manutencao rapida"><div class="card-body"><h3>Troca de óleo e filtros</h3><p>Óleo correto para o seu motor, filtro de óleo, de ar e de combustível.</p><p class="price">A partir de R$ 179</p></div></article>
+        <article class="card catalog-item" data-category="manutencao" data-name="ar condicionado higienizacao manutencao"><div class="card-body"><h3>Ar-condicionado</h3><p>Higienização, carga de gás e reparo de compressor.</p><p class="price">A partir de R$ 159</p></div></article>
+      </div>
+      <p id="semResultado" class="hidden">Nenhum serviço encontrado para essa busca ou filtro.</p>
+    </div>
+  </section>
+  <section id="simulador" aria-labelledby="simulador-title">
+    <div class="container">
+      <h2 id="simulador-title">Simulador de orçamento</h2>
+      <p class="section-sub">Escolha o serviço e o tipo de veículo para ver uma estimativa fictícia. É só uma simulação — nenhum dado é enviado.</p>
+      <div class="sim-wrap">
+        <div class="sim-box">
+          <h3>Monte sua simulação</h3>
+          <form class="sim-form" id="simForm">
+            <div>
+              <label for="modelo">Modelo do veículo (fictício)</label>
+              <input type="text" id="modelo" placeholder="Ex.: Hatch 1.0 2019" required>
+            </div>
+            <div>
+              <label for="servico">Serviço desejado</label>
+              <select id="servico" required>
+                <option value="" selected>Selecione o serviço</option>
+                <option value="revisao">Revisão completa</option>
+                <option value="freios">Freios (pastilhas e discos)</option>
+                <option value="oleo">Troca de óleo e filtros</option>
+                <option value="diagnostico">Diagnóstico eletrônico</option>
+              </select>
+            </div>
+            <div>
+              <label for="tipo">Tipo de veículo</label>
+              <select id="tipo" required>
+                <option value="" selected>Selecione o tipo</option>
+                <option value="hatch">Hatch / compacto</option>
+                <option value="sedan">Sedan / SUV</option>
+                <option value="picape">Picape / utilitário</option>
+              </select>
+            </div>
+            <div>
+              <label for="urgencia">Urgência</label>
+              <select id="urgencia" required>
+                <option value="" selected>Selecione a urgência</option>
+                <option value="normal">Normal (agendar)</option>
+                <option value="urgente">Urgente (hoje)</option>
+              </select>
+            </div>
+            <button class="btn" type="submit">Calcular estimativa</button>
+          </form>
+        </div>
+        <div class="result-box" id="resultado" aria-live="polite">
+          <h3>Resultado da simulação</h3>
+          <p>Preencha o formulário ao lado e clique em calcular para ver a estimativa fictícia de orçamento.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="depoimentos" aria-labelledby="depoimentos-title">
+    <div class="container">
+      <h2 id="depoimentos-title">Depoimentos</h2>
+      <p class="section-sub">Depoimentos fictícios, apenas para demonstração do layout.</p>
+      <div class="testimonials">
+        <article class="testimonial"><h3>Orçamento sem surpresa</h3><div class="stars" role="img" aria-label="Avaliação de 5 de 5 estrelas">★★★★★</div><p>“Mostraram as peças trocadas e explicaram tudo antes de começar. Preço fechado, sem surpresa.”</p><footer>Marcos L. — motorista de aplicativo (fictício)</footer></article>
+        <article class="testimonial"><h3>Revisão rápida</h3><div class="stars" role="img" aria-label="Avaliação de 5 de 5 estrelas">★★★★★</div><p>“Deixei o carro de manhã e busquei no fim do dia com o relatório completo da revisão.”</p><footer>Fernanda R. — comerciante (fictício)</footer></article>
+        <article class="testimonial"><h3>Resolveram o que ninguém achava</h3><div class="stars" role="img" aria-label="Avaliação de 5 de 5 estrelas">★★★★★</div><p>“O scanner achou a falha da injeção que outras oficinas não encontravam. Recomendo.”</p><footer>Paulo S. — representante (fictício)</footer></article>
+      </div>
+    </div>
+  </section>
+  <section id="contato" aria-labelledby="contato-title">
+    <div class="container">
+      <h2 id="contato-title">Contato e horários</h2>
+      <p class="section-sub">Endereço e contatos fictícios, apenas para demonstração.</p>
+      <div class="contact-grid">
+        <div class="contact-box">
+          <h3>Fale com a Torque Prime</h3>
+          <ul>
+            <li><strong>Endereço:</strong> Rodovia Exemplo, 789 — Centro, São Roque-SP (fictício)</li>
+            <li><strong>Telefone / WhatsApp:</strong> (11) 90000-0000</li>
+            <li><strong>E-mail:</strong> contato@torqueprime.example.com</li>
+          </ul>
+          <p><a class="btn" href="https://wa.me/5511900000000" target="_blank" rel="noopener">Chamar no WhatsApp (fictício)</a></p>
+        </div>
+        <div class="contact-box">
+          <h3>Horários de funcionamento</h3>
+          <ul>
+            <li>Segunda a sexta: 8h às 18h</li>
+            <li>Sábado: 8h às 12h</li>
+            <li>Domingo: fechado</li>
+            <li>Atendimento de urgência: em dias úteis (demonstração)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <p><strong>Torque Prime Oficina Mecânica</strong> — negócio fictício criado para demonstração.</p>
+    <p>Site de demonstração criado por Vinícius Almendanha de Souza — Desenvolvedor Web (HTML, JavaScript e Web Design)</p>
+    <p>Imagens: Unsplash. Nenhum serviço, preço ou atendimento deste site é real.</p>
+  </div>
+</footer>
+<script>
+(function(){
+  var menuBtn=document.getElementById('menuBtn');var nav=document.getElementById('mainNav');
+  menuBtn.addEventListener('click',function(){var open=nav.classList.toggle('open');menuBtn.setAttribute('aria-expanded',open?'true':'false');});
+  nav.addEventListener('click',function(e){if(e.target.tagName==='A'){nav.classList.remove('open');menuBtn.setAttribute('aria-expanded','false');}});
+  var filterBtns=document.querySelectorAll('.filter-btn');var items=document.querySelectorAll('.catalog-item');var busca=document.getElementById('busca');var semResultado=document.getElementById('semResultado');var filtroAtual='todos';
+  function aplicarFiltro(){var termo=(busca.value||'').toLowerCase().trim();var visiveis=0;items.forEach(function(item){var cat=item.getAttribute('data-category');var nome=(item.getAttribute('data-name')||'')+' '+item.textContent.toLowerCase();var okCat=(filtroAtual==='todos'||cat===filtroAtual);var okBusca=(!termo||nome.indexOf(termo)!==-1);var show=okCat&&okBusca;item.style.display=show?'':'none';if(show)visiveis++;});semResultado.classList.toggle('hidden',visiveis!==0);}
+  filterBtns.forEach(function(btn){btn.addEventListener('click',function(){filterBtns.forEach(function(b){b.classList.remove('active');});btn.classList.add('active');filtroAtual=btn.getAttribute('data-filter');aplicarFiltro();});});
+  busca.addEventListener('input',aplicarFiltro);
+  var base={revisao:299,freios:189,oleo:179,diagnostico:99};var servLabel={revisao:'Revisão completa',freios:'Freios (pastilhas e discos)',oleo:'Troca de óleo e filtros',diagnostico:'Diagnóstico eletrônico'};var mult={hatch:1,sedan:1.25,picape:1.5};var tipoLabel={hatch:'Hatch / compacto',sedan:'Sedan / SUV',picape:'Picape / utilitário'};
+  var form=document.getElementById('simForm');var resultado=document.getElementById('resultado');
+  form.addEventListener('submit',function(e){e.preventDefault();var modelo=document.getElementById('modelo').value.trim()||'Seu veículo';var serv=document.getElementById('servico').value;var tipo=document.getElementById('tipo').value;var urg=document.getElementById('urgencia').value;var total=base[serv]*mult[tipo];if(urg==='urgente')total=total*1.2;resultado.innerHTML='<h3>Resultado da simulação</h3>'+'<p><strong>Veículo:</strong> '+escapeHtml(modelo)+'</p>'+'<p><strong>Serviço:</strong> '+servLabel[serv]+'</p>'+'<p><strong>Tipo:</strong> '+tipoLabel[tipo]+'</p>'+'<p><strong>Estimativa:</strong> R$ '+total.toFixed(2).replace('.',',')+'</p>'+'<p>Simulação fictícia de demonstração — nenhum orçamento foi gerado e nenhum dado foi enviado.</p>';});
+  function escapeHtml(s){return s.replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+})();
+</script>
+</body>
+</html>
